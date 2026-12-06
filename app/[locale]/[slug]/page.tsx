@@ -8,11 +8,22 @@ import { Closing, FAQ, PropertyCards, Steps } from '@/components/sections';
 import { LeadForm } from '@/components/lead-form';
 import { LeadConfirmation } from '@/components/lead-confirmation';
 
+import { breadcrumb as breadcrumbData, faqPage, pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+
 type Props = { params: Promise<{locale: string; slug: string}> };
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   const { locale } = params;
   if (!isLocale(locale)) return [];
   return routeKeys.filter(route => route !== 'home').map(route => ({ slug: routes[route][locale] }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const route = routeFor(locale, slug);
+  if (!route || route === 'home') notFound();
+  return pageMetadata(locale, route);
 }
 
 export default async function InnerPage({ params }: Props) {
@@ -27,6 +38,8 @@ export default async function InnerPage({ params }: Props) {
   const breadcrumb = <div className="breadcrumbs"><Link href={pathFor(locale, 'home')}>{nav.home}</Link><span aria-hidden="true">/</span><span>{nav[route]}</span></div>;
 
   return <Shell locale={locale} route={route}>
+    <JsonLd data={breadcrumbData(locale, route)}/>
+    {route === 'faq' && <JsonLd data={faqPage(questions)}/>}
     {route === 'contact' ? <div className="frame contact-page">
       {breadcrumb}
       <div className="contact-grid">

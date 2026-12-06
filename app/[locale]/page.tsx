@@ -8,11 +8,21 @@ import { Shell } from '@/components/shell';
 import { Closing, FAQ, PropertyCards, Steps, TextLink } from '@/components/sections';
 import { LeadForm } from '@/components/lead-form';
 
+import { organization, pageMetadata, website } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return pageMetadata(locale, 'home');
+}
+
 export default async function Home({ params }: { params: Promise<{locale: string}> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { form, pages, ui, facts, steps, types, benefits, questions } = dictionary(locale);
   return <Shell locale={locale} route="home">
+    <JsonLd data={organization()}/><JsonLd data={website(locale)}/>
     <section className="frame hero">
       <div className="hero-copy">
         <p className="eyebrow">{pages.home.kicker}</p>
