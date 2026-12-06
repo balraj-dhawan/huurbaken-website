@@ -4,8 +4,11 @@ import { useSyncExternalStore } from 'react';
 
 const subscribe = () => () => {};
 function getReference() {
-  try { return sessionStorage.getItem('hb-reference') ?? '—'; }
-  catch { return '—'; }
+  try {
+    return sessionStorage.getItem('hb-reference') ?? '—';
+  } catch {
+    return '—';
+  }
 }
 
 export function LeadConfirmation() {

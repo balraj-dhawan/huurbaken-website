@@ -1,5 +1,21 @@
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">{diagonal ? <path d="M6 18 18 6M8 6h10v10"/> : <path d="M3 12h17m-7-7 7 7-7 7"/>}</svg>;
+  return (
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      {diagonal ? (
+        <path d="M6 18 18 6M8 6h10v10" />
+      ) : (
+        <path d="M3 12h17m-7-7 7 7-7 7" />
+      )}
+    </svg>
+  );
 }
 
 const elevations = [
@@ -11,9 +27,33 @@ const elevations = [
 ];
 
 export function Elevation({ index }: { index: number }) {
-  return <svg width="52" height="52" viewBox="0 0 50 55" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d={elevations[index]}/></svg>;
+  return (
+    <svg
+      width="52"
+      height="52"
+      viewBox="0 0 50 55"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      aria-hidden="true"
+    >
+      <path d={elevations[index]} />
+    </svg>
+  );
 }
 
 export function Check() {
-  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>;
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+    >
+      <path d="m5 12 4 4L19 6" />
+    </svg>
+  );
 }
