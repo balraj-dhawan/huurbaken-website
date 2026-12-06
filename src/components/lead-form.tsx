@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm, useWatch, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
 import { pathFor, type Locale } from '@/i18n/routes';
 import type { Dictionary, ErrorCode } from '@/i18n/dictionaries/types';
 import {
@@ -67,11 +66,12 @@ export function LeadForm({
   const key = `hb-draft-${mode}`;
   const id = useId();
   const router = useRouter();
-  const prefersReducedMotion = useReducedMotion();
   const [step, setStep] = useState(0);
   const [network, setNetwork] = useState('');
   const [complete, setComplete] = useState(false);
   const focusHeading = useRef(false);
+  const animateStep = useRef(false);
+  const stepPanel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
   const sending = useRef(false);
@@ -131,9 +131,30 @@ export function LeadForm({
   }, [key, step, subscribe]);
 
   useEffect(() => {
-    if (!focusHeading.current) return;
-    focusHeading.current = false;
-    heading.current?.focus();
+    if (focusHeading.current) {
+      focusHeading.current = false;
+      heading.current?.focus();
+    }
+
+    if (!animateStep.current) return;
+    animateStep.current = false;
+    const panel = stepPanel.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!panel || reducedMotion.matches) return;
+
+    void import('motion/mini')
+      .then(({ animate }) => {
+        if (panel.isConnected && !reducedMotion.matches) {
+          animate(
+            panel,
+            { opacity: [0.75, 1], transform: ['translateY(4px)', 'none'] },
+            { duration: 0.18 },
+          );
+        }
+      })
+      .catch(() => {
+        // Form controls remain usable if the animation cannot load.
+      });
   }, [step]);
 
   function markStart() {
@@ -144,6 +165,7 @@ export function LeadForm({
 
   function moveTo(next: number, focus = true) {
     focusHeading.current = focus;
+    animateStep.current = next !== step;
     setNetwork('');
     setStep(next);
     try {
@@ -376,77 +398,70 @@ export function LeadForm({
           <input {...register('website')} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <LazyMotion features={domAnimation}>
-        <m.div
-          key={step}
-          initial={prefersReducedMotion ? false : { opacity: 0.75, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
-        >
-          {!compact && (
-            <h2 className="form-heading" ref={heading} tabIndex={-1}>
-              {copy.steps[step]}
-            </h2>
-          )}
-          <div className="form-grid">
-            {(compact || step === 0) && (
-              <>
-                {select('type')}
-                {field('city', (attrs) => (
-                  <input
-                    {...attrs}
-                    {...register('city')}
-                    autoComplete="address-level2"
-                    maxLength={120}
-                  />
-                ))}
-                {!compact && (
-                  <>
-                    {field('postcode', (attrs) => (
+      <div key={step} ref={stepPanel}>
+        {!compact && (
+          <h2 className="form-heading" ref={heading} tabIndex={-1}>
+            {copy.steps[step]}
+          </h2>
+        )}
+        <div className="form-grid">
+          {(compact || step === 0) && (
+            <>
+              {select('type')}
+              {field('city', (attrs) => (
+                <input
+                  {...attrs}
+                  {...register('city')}
+                  autoComplete="address-level2"
+                  maxLength={120}
+                />
+              ))}
+              {!compact && (
+                <>
+                  {field('postcode', (attrs) => (
+                    <input
+                      {...attrs}
+                      {...register('postcode')}
+                      inputMode="numeric"
+                      autoComplete="postal-code"
+                      maxLength={5}
+                    />
+                  ))}
+                  {needsUnits(type) &&
+                    field('units', (attrs) => (
                       <input
                         {...attrs}
-                        {...register('postcode')}
+                        {...register('units')}
                         inputMode="numeric"
-                        autoComplete="postal-code"
-                        maxLength={5}
+                        maxLength={4}
                       />
                     ))}
-                    {needsUnits(type) &&
-                      field('units', (attrs) => (
-                        <input
-                          {...attrs}
-                          {...register('units')}
-                          inputMode="numeric"
-                          maxLength={4}
-                        />
-                      ))}
-                    {select('tenancy')}
-                  </>
-                )}
-              </>
-            )}
-            {!compact && step === 1 && (
-              <>
-                {select('reason', true)}
-                {select('timeline', true)}
-                {field(
-                  'notes',
-                  (attrs) => (
-                    <textarea
-                      {...attrs}
-                      {...register('notes')}
-                      rows={4}
-                      maxLength={1000}
-                    />
-                  ),
-                  true,
-                )}
-              </>
-            )}
-            {(compact || step === 2) && contact}
-          </div>
-        </m.div>
-      </LazyMotion>
+                  {select('tenancy')}
+                </>
+              )}
+            </>
+          )}
+          {!compact && step === 1 && (
+            <>
+              {select('reason', true)}
+              {select('timeline', true)}
+              {field(
+                'notes',
+                (attrs) => (
+                  <textarea
+                    {...attrs}
+                    {...register('notes')}
+                    rows={4}
+                    maxLength={1000}
+                  />
+                ),
+                true,
+              )}
+            </>
+          )}
+          {(compact || step === 2) && contact}
+        </div>
+      </div>
       <p className="form-demo">{demo}</p>
       {network && (
         <p role="alert" className="field-error form-error">

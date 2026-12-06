@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { Entry } from '@/i18n/dictionaries/types';
 import { Arrow, Elevation } from './icons';
 
@@ -10,10 +9,10 @@ export function TextLink({
   children: string;
 }) {
   return (
-    <Link className="text-link" href={href}>
+    <a className="text-link" href={href}>
       {children}
       <Arrow diagonal />
-    </Link>
+    </a>
   );
 }
 
@@ -93,10 +92,10 @@ export function Closing({
           <h2>{heading}</h2>
           <p>{body}</p>
         </div>
-        <Link className="button button-light" href={href}>
+        <a className="button button-light" href={href}>
           {label}
           <Arrow diagonal />
-        </Link>
+        </a>
       </div>
     </section>
   );

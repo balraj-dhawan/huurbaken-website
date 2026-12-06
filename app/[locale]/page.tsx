@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { dictionary } from '@/i18n';
 import { isLocale, pathFor } from '@/i18n/routes';
@@ -46,10 +45,10 @@ export default async function Home({
           <h1>{pages.home.title}</h1>
           <p className="hero-lede">{pages.home.body}</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="#aanvraag">
+            <a className="button button-primary" href="#aanvraag">
               {ui.heroAction}
               <Arrow diagonal />
-            </Link>
+            </a>
             <TextLink href={pathFor(locale, 'process')}>{ui.process}</TextLink>
           </div>
         </div>
