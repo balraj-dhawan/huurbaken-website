@@ -11,7 +11,7 @@ import { LeadForm } from '@/components/lead-form';
 export default async function Home({ params }: { params: Promise<{locale: string}> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { pages, ui, facts, steps, types, benefits, questions } = dictionary(locale);
+  const { form, pages, ui, facts, steps, types, benefits, questions } = dictionary(locale);
   return <Shell locale={locale} route="home">
     <section className="frame hero">
       <div className="hero-copy">
@@ -42,7 +42,7 @@ export default async function Home({ params }: { params: Promise<{locale: string
     </section>
     <section id="aanvraag" className="sage-section"><div className="frame section lead-grid">
       <div><p className="eyebrow">{pages.contact.kicker}</p><h2>{pages.contact.title}</h2><p>{ui.formIntro}</p><TextLink href={pathFor(locale, 'contact')}>{ui.cta}</TextLink></div>
-      <LeadForm locale={locale} compact/>
+      <LeadForm locale={locale} copy={form} demo={ui.demo} compact/>
     </div></section>
     <section className="frame section editorial">
       <div><p className="eyebrow">{pages.faq.kicker}</p><h2>{ui.answer}</h2><TextLink href={pathFor(locale, 'faq')}>{ui.faqLink}</TextLink></div>

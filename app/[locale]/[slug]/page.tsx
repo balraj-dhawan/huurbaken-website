@@ -6,6 +6,7 @@ import { Arrow } from '@/components/icons';
 import { Shell } from '@/components/shell';
 import { Closing, FAQ, PropertyCards, Steps } from '@/components/sections';
 import { LeadForm } from '@/components/lead-form';
+import { LeadConfirmation } from '@/components/lead-confirmation';
 
 type Props = { params: Promise<{locale: string; slug: string}> };
 export function generateStaticParams({ params }: { params: { locale: string } }) {
@@ -20,7 +21,7 @@ export default async function InnerPage({ params }: Props) {
   const route = routeFor(locale, slug);
   if (!route || route === 'home') notFound();
 
-  const { pages, nav, ui, steps, types, questions } = dictionary(locale);
+  const { form, pages, nav, ui, steps, types, questions } = dictionary(locale);
   const page = pages[route];
   const intro = <><p className="eyebrow">{page.kicker}</p><h1>{page.title}</h1><p className="hero-lede">{page.body}</p></>;
   const breadcrumb = <div className="breadcrumbs"><Link href={pathFor(locale, 'home')}>{nav.home}</Link><span aria-hidden="true">/</span><span>{nav[route]}</span></div>;
@@ -30,7 +31,7 @@ export default async function InnerPage({ params }: Props) {
       {breadcrumb}
       <div className="contact-grid">
         <div className="contact-intro">{intro}<aside><p className="eyebrow">{ui.example}</p><h2>{ui.contactDetails}</h2><p>contact@huurbaken.example</p></aside></div>
-        <LeadForm locale={locale}/>
+        <LeadForm locale={locale} copy={form} demo={ui.demo}/>
       </div>
     </div> : <>
       <div className="frame inner-intro">{breadcrumb}<div>{intro}</div></div>
@@ -38,7 +39,7 @@ export default async function InnerPage({ params }: Props) {
         {route === 'process' && <Steps items={steps}/>}
         {route === 'properties' && <PropertyCards items={types}/>}
         {route === 'faq' && <FAQ items={questions}/>}
-        {route === 'thanks' && <div className="confirmation"><p>{ui.reference}</p><output id="lead-reference">—</output></div>}
+        {route === 'thanks' && <div className="confirmation"><p>{ui.reference}</p><LeadConfirmation/></div>}
         {!!page.sections.length && <div className="prose-list">{page.sections.map(item => <div key={item.title}><h2>{item.title}</h2><p>{item.body}</p></div>)}</div>}
         {route === 'thanks' && <Link className="button button-primary" href={pathFor(locale, 'home')}>{ui.backHome}<Arrow/></Link>}
       </section>
