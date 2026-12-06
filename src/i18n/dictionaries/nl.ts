@@ -77,7 +77,7 @@ export const nl = {
       ],
     },
     privacy: {
-      title: 'Privacyverklaring',
+      title: 'Uw privacy',
       kicker: 'Juridische informatie',
       body: 'Huurbaken is een fictief bedrijf. Dit is een demonstratieformulier. Gebruik uitsluitend testgegevens.',
       sections: [
