@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+:root {
+  --paper: #f8f6ef;
+  --white: #fffdfa;
+  --ink: #192f29;
+  --muted: #53645b;
+  --brick: #99472e;
+  --line: #d8dbd0;
+  --sage: #e6ebe0;
+  --light: #dee8dd;
+  --error: #982d27;
+  --sans: 'Manrope Variable', system-ui, sans-serif;
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --measure: 1280px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-brick: var(--brick);
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 100px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
