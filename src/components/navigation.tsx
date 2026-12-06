@@ -34,6 +34,7 @@ export function LanguageSwitch({
 
   return (
     <Link
+      prefetch={false}
       className="language"
       href={href}
       hrefLang={target}
@@ -169,6 +170,7 @@ export function MobileNav({
         <nav aria-label={labels.main}>
           {items.map((item) => (
             <Link
+              prefetch={false}
               key={item.route}
               href={pathFor(locale, item.route)}
               aria-current={route === item.route ? 'page' : undefined}
@@ -188,6 +190,7 @@ export function MobileNav({
         >
           <LanguageSwitch locale={locale} route={route} />
           <Link
+            prefetch={false}
             className="button button-primary"
             href={pathFor(locale, 'contact')}
           >

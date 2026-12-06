@@ -1,15 +1,6 @@
 @import 'tailwindcss';
 
 :root {
-  --paper: #f8f6ef;
-  --white: #fffdfa;
-  --ink: #192f29;
-  --muted: #53645b;
-  --brick: #99472e;
-  --line: #d8dbd0;
-  --sage: #e6ebe0;
-  --light: #dee8dd;
-  --error: #982d27;
   --sans: 'Manrope Variable', system-ui, sans-serif;
   --serif: 'Newsreader Variable', Georgia, serif;
   --measure: 1280px;
@@ -278,7 +269,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: rgb(25 47 41 / 0.6);
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
 }
 .dialog-top,
 .dialog-bottom {
@@ -434,7 +425,7 @@ dialog nav a {
   border: 1px solid var(--line);
 }
 .property-grid li {
-  padding: clamp(1rem, 2.2vw, 2rem);
+  padding: clamp(1rem, 1.35vw, 1.5rem);
   background: var(--white);
   border-right: 1px solid var(--line);
 }
@@ -527,7 +518,7 @@ dialog nav a {
   color: var(--paper);
 }
 .closing {
-  border-bottom: 1px solid rgb(248 246 239 / 0.24);
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 24%, transparent);
 }
 .closing-inner {
   padding-block: clamp(2.8rem, 5vw, 5rem);
@@ -581,7 +572,7 @@ dialog nav a {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   margin-top: 2rem;
-  border-top: 1px solid rgb(248 246 239 / 0.24);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 24%, transparent);
   padding-top: 1rem;
   color: var(--light);
   font-size: 0.77rem;
@@ -607,6 +598,7 @@ dialog nav a {
 .breadcrumbs a {
   display: inline-flex;
   align-items: center;
+  min-inline-size: 44px;
   min-height: 44px;
   font-weight: 800;
 }
@@ -673,6 +665,8 @@ dialog nav a {
   .header-inner {
     min-height: 72px;
   }
+}
+@media (max-width: 1199px) {
   .property-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -841,7 +835,7 @@ dialog nav a {
   padding: 0.57rem 0.7rem;
   color: var(--ink);
   background: var(--paper);
-  border: 1px solid #79887d;
+  border: 1px solid var(--control);
   border-radius: 0;
 }
 .field textarea {
@@ -943,9 +937,12 @@ dialog nav a {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
-.steps h2,
-.property-grid h2 {
+.steps h2 {
   font-size: clamp(1.56rem, 2.22vw, 2.2rem);
+}
+.property-grid h2,
+.property-grid h3 {
+  font-size: clamp(1.4rem, 1.75vw, 1.65rem);
 }
 @media (max-width: 480px) {
   .property-grid {

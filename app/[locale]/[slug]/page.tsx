@@ -49,7 +49,9 @@ export default async function InnerPage({ params }: Props) {
   );
   const breadcrumb = (
     <div className="breadcrumbs">
-      <Link href={pathFor(locale, 'home')}>{nav.home}</Link>
+      <Link prefetch={false} href={pathFor(locale, 'home')}>
+        {nav.home}
+      </Link>
       <span aria-hidden="true">/</span>
       <span>{nav[route]}</span>
     </div>

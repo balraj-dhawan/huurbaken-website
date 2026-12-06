@@ -112,7 +112,7 @@ export const nl = {
     },
   },
   nav: {
-    home: 'Home',
+    home: 'Startpagina',
     process: 'Hoe het werkt',
     properties: 'Wat wij kopen',
     about: 'Over ons',
@@ -132,7 +132,7 @@ export const nl = {
     cta: 'Aanvraag starten',
     process: 'Bekijk het verkoopproces',
     properties: 'Bekijk alle pandtypen',
-    backHome: 'Terug naar home',
+    backHome: 'Terug naar de startpagina',
     reference: 'Uw referentie',
     contactDetails: 'Contactgegevens',
     notFound: 'Deze pagina bestaat niet.',
@@ -221,7 +221,7 @@ export const nl = {
     },
     {
       title: 'Hoe bepaalt Huurbaken een prijs?',
-      body: 'We bekijken de ligging, actuele huren, onderhoud en vergelijkbare verkopen. Onderbouwde kosten en bijzonderheden in de huur wegen mee.',
+      body: 'We bekijken de ligging, actuele huren, onderhoud en vergelijkbare verkopen. Aantoonbare onderhoudskosten en bijzondere afspraken in het huurcontract wegen mee.',
     },
     {
       title: 'Hoe lang duurt het verkoopproces?',
@@ -249,7 +249,7 @@ export const nl = {
     },
     {
       title: 'Wat gebeurt er met de huurwaarborg?',
-      body: 'De huurwaarborg hoort bij de overdracht. De afspraken over het bedrag en de afhandeling maken we inzichtelijk in het dossier.',
+      body: 'De huurwaarborg hoort bij de overdracht. Het bedrag en de afspraken over de afhandeling staan in het overdrachtsdossier.',
     },
     {
       title: 'Hoe gaan jullie met mijn gegevens om?',

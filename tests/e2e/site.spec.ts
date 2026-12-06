@@ -143,6 +143,20 @@ test('mobile menu traps focus, closes with Escape and switches to the counterpar
   await expect(page).toHaveURL(/\/nl\/wat-wij-kopen$/);
 });
 
+test('breadcrumb links have a 44px mobile tap target', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Mobile target requirement.');
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const locale of locales) {
+    await page.goto(pathFor(locale, 'imprint'));
+    const target = page.locator('.breadcrumbs').getByRole('link');
+    const box = await target.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test('all routes fit six viewport widths and capture the requested screens', async ({
   page,
 }, testInfo) => {

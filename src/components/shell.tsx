@@ -31,7 +31,11 @@ export function Shell({
       <header className="site-header">
         <CondenseHeader />
         <div className="frame header-inner">
-          <Link className="brand" href={pathFor(locale, 'home')}>
+          <Link
+            prefetch={false}
+            className="brand"
+            href={pathFor(locale, 'home')}
+          >
             <Image
               src="/logo.svg"
               width={184}
@@ -43,6 +47,7 @@ export function Shell({
           <nav aria-label={ui.main} className="desktop-nav">
             {primary.map((item) => (
               <Link
+                prefetch={false}
                 key={item}
                 href={pathFor(locale, item)}
                 aria-current={item === route ? 'page' : undefined}
@@ -54,6 +59,7 @@ export function Shell({
           <div className="header-actions">
             <LanguageSwitch locale={locale} route={route} />
             <Link
+              prefetch={false}
               className="button button-header"
               aria-label={ui.cta}
               href={route === 'home' ? '#aanvraag' : pathFor(locale, 'contact')}
@@ -80,7 +86,11 @@ export function Shell({
         <div className="frame">
           <div className="footer-grid">
             <div>
-              <Link className="brand" href={pathFor(locale, 'home')}>
+              <Link
+                prefetch={false}
+                className="brand"
+                href={pathFor(locale, 'home')}
+              >
                 <Image
                   src="/logo-reversed.svg"
                   width={184}
@@ -93,14 +103,18 @@ export function Shell({
             </div>
             <nav aria-label={ui.main}>
               {[...primary, 'contact'].map((item) => (
-                <Link key={item} href={pathFor(locale, item as Route)}>
+                <Link
+                  prefetch={false}
+                  key={item}
+                  href={pathFor(locale, item as Route)}
+                >
                   {nav[item as Route]}
                 </Link>
               ))}
             </nav>
             <nav aria-label={ui.legal}>
               {(['privacy', 'imprint'] as const).map((item) => (
-                <Link key={item} href={pathFor(locale, item)}>
+                <Link prefetch={false} key={item} href={pathFor(locale, item)}>
                   {nav[item]}
                 </Link>
               ))}
