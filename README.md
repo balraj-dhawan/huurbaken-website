@@ -2,7 +2,6 @@
 
 A Dutch and English website for a fictional buyer of tenanted homes and residential buildings in Germany. It includes a sales enquiry form with localised validation and a zero-configuration demo response.
 
-
 ## Run locally
 
 With Node 24 (`nvm use` respects the pinned version):
@@ -37,3 +36,4 @@ Next.js App Router, React, strict TypeScript, Tailwind CSS, React Hook Form, Zod
 
 Newsreader and Manrope. Ink `#192F29`, Paper `#F8F6EF`, Brick `#99472E`, Sage `#E6EBE0`, White `#FFFDFA` and Muted `#53645B`. See the [brand guide](brand/README.md) for the logo variants, complete palette, contrast measurements and favicon files.
 
+My [architecture notes](docs/ARCHITECTURE.md) cover implementation, testing and deployment.
